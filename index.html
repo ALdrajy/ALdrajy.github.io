@@ -1,1 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد صالح الدراجي | ALdrajy — مطور برمجيات وذكاء اصطناعي</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: #162033;
+      --border: #24334d;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at top center, #111d35 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 28px 14px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* بطاقة البروفايل الرئيسية */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #818cf8);
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 22px var(--accent-glow);
+      margin-bottom: 14px;
+      background: var(--card);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .dev-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .info-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 0.97rem;
+      max-width: 600px;
+      margin: 0 auto 22px;
+    }
+
+    /* أزرار التواصل */
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #dc2626;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .yt-btn:hover { background: #b91c1c; transform: translateY(-2px); }
+
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      padding: 10px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .gh-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    /* الأقسام */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 22px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .project-card h3 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* التاجات */
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    /* صندوق الذكاء الاصطناعي */
+    .ai-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .badge-dev {
+      display: inline-block;
+      background: #f59e0b;
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .privacy-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      padding-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- قسم التعريف الشخصي -->
+    <div class="hero-card">
+      <img src="file_0000000092108210b9293c587c58629d.png" alt="محمد صالح الدراجي" class="avatar" onerror="this.src='https://github.com/ALdrajy.png'" />
+      <h1>محمد صالح الدراجي</h1>
+      <div class="dev-tag">@ALdrajy — المطور الدراجي</div>
+
+      <div class="info-pills">
+        <span class="pill">📍 البلد: العراق</span>
+        <span class="pill">🎂 العمر: 19 سنة</span>
+        <span class="pill">💻 مطور تطبيقات وأنظمة وذكاء اصطناعي</span>
+      </div>
+
+      <p class="bio">
+        مطور برمجيات مستقل شغوف ببناء التطبيقات الذكية، محاكاة أنظمة التشغيل، وتطوير لغات البرمجة العربية والألعاب التفاعلية، مع خبرة عملية في تدريب نماذج الذكاء الاصطناعي وصناعة الأدوات التقنية.
+      </p>
+
+      <div class="actions">
+        <a href="https://youtube.com/channel/UCvRO-2M1-4Pkau0xADqLuPw?si=85wyfMDI9a9OKGBw" class="yt-btn" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          قناتي على يوتيوب
+        </a>
+
+        <a href="https://github.com/ALdrajy" class="gh-btn" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          حساب GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- قسم المشاريع الرئيسية -->
+    <div class="section">
+      <div class="section-title">🚀 أبرز أعمالي ومشاريعي</div>
+      <div class="grid">
+        <div class="project-card">
+          <h3>تطبيق FIO DRJ</h3>
+          <p>تطبيق تواصل اجتماعي متكامل مصمم بواجهة عصرية وتجربة استخدام سريعة وبسيطة.</p>
+        </div>
+
+        <div class="project-card">
+          <h3>نظام DRJ OS</h3>
+          <p>تجربة محاكاة متكاملة لنظام تشغيل الكمبيوتر على الهواتف الذكية بواجهة تفاعلية مميزة.</p>
+        </div>
+
+        <div class="project-card">
+          <h3>لغة البرمجة العربية DRJ</h3>
+          <p>من أوائل لغات البرمجة العربية المخصصة لبناء وتصميم واجهات تطبيقات الهواتف بمرونة وسهولة.</p>
+        </div>
+
+        <div class="project-card">
+          <h3>تطبيق برمجة الألعاب والتطبيقات</h3>
+          <p>بيئة تطوير سهلة الاستخدام تتيح للمستخدمين إنشاء التطبيقات والألعاب بدون تعقيد.</p>
+        </div>
+      </div>
+
+      <!-- المشاريع والتطبيقات الإضافية -->
+      <div style="margin-top: 20px;">
+        <p style="font-size: 0.93rem; color: #e2e8f0; font-weight: 600;">تطبيقات وأنظمة أخرى قمت بتطويرها:</p>
+        <div class="tags-wrap">
+          <span class="tag">📱 نظام هاتف متكامل</span>
+          <span class="tag">🧮 تطبيق آلة حاسبة</span>
+          <span class="tag">🖼️ تطبيق استوديو صور</span>
+          <span class="tag">🕹️ ألعاب مصغرة</span>
+          <span class="tag">🎮 ألعاب تفاعلية</span>
+          <span class="tag">🧊 تصميم أشكال 3D</span>
+          <span class="tag">🛠️ تطوير أدوات مساعدة</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم الذكاء الاصطناعي -->
+    <div class="section">
+      <div class="section-title">🧠 الذكاء الاصطناعي والتطوير المستقبلي</div>
+      <div class="ai-box">
+        لدي خبرة في <strong>تدريب نماذج الذكاء الاصطناعي</strong> وتخصيصها، وأعمل حالياً على تطوير مجموعة من <strong>أدوات الذكاء الاصطناعي</strong> الذكية لخدمة المطورين والمستخدمين <span class="badge-dev">قيد التطوير</span>.
+      </div>
+    </div>
+
+    <!-- سياسة الخصوصية لمتاجر التطبيقات -->
+    <div class="section">
+      <div class="section-title">🔒 سياسة الخصوصية (Privacy Policy)</div>
+      <p class="privacy-text">
+        نحترم خصوصية جميع مستخدمي تطبيقاتنا وألعابنا. لا تقوم تطبيقات المطور (محمد صالح الدراجي / ALdrajy) بجمع أو بيع أي بيانات شخصية حساسة للمستخدمين. قد تعتمد بعض التطبيقات على خدمات الطرف الثالث الموثوقة (مثل خدمات المتاجر أو الإعلانات) وفق سياسات الخصوصية المعتمدة لديها لضمان تحسين الأداء وتجربة الاستخدام.
+      </p>
+    </div>
+
+    <footer>
+      © 2026 محمد صالح الدراجي (ALdrajy) — جميع الحقوق محفوظة.
+    </footer>
+
+  </div>
+</body>
+</html>
