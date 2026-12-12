@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمد صالح الدراجي | ALdrajy — مطور برمجيات وذكاء اصطناعي</title>
+  <title>محمد صالح الدراجي | ALdrajy</title>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0f172a;
-      --card: #162033;
-      --border: #24334d;
+      --bg: #141a24;
+      --surface: #1e2636;
+      --card: #253146;
+      --card-alt: #1a2333;
+      --border: #33435c;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.25);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-badge: #0284c7;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-gold: #fbbf24;
+      --yt-red: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,331 +25,449 @@
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(circle at top center, #111d35 0%, var(--bg) 65%);
-      color: var(--text);
-      line-height: 1.75;
-      padding: 28px 14px;
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 16px 12px;
     }
 
     .container {
-      max-width: 780px;
+      max-width: 580px;
       margin: 0 auto;
-    }
-
-    /* بطاقة البروفايل الرئيسية */
-    .hero-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 34px 24px;
-      text-align: center;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
-      margin-bottom: 24px;
-      position: relative;
-      overflow: hidden;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #0284c7, #38bdf8, #818cf8);
+    /* الهيدر العلوي */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
     }
 
-    .avatar {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--accent);
-      box-shadow: 0 0 22px var(--accent-glow);
-      margin-bottom: 14px;
-      background: var(--card);
-    }
-
-    h1 {
-      font-size: 1.75rem;
+    .brand-title {
+      font-size: 1.15rem;
       font-weight: 800;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .dev-tag {
-      display: inline-block;
       color: var(--accent);
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 14px;
       letter-spacing: 0.5px;
     }
 
-    .info-pills {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-    }
-
-    .bio {
-      color: var(--muted);
-      font-size: 0.97rem;
-      max-width: 600px;
-      margin: 0 auto 22px;
-    }
-
-    /* أزرار التواصل */
-    .actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .yt-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #dc2626;
+    .dev-badge {
+      background: var(--accent-badge);
       color: #fff;
-      padding: 10px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .yt-btn:hover { background: #b91c1c; transform: translateY(-2px); }
-
-    .gh-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: #f8fafc;
-      padding: 10px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .gh-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
-
-    /* الأقسام */
-    .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 22px;
-      margin-bottom: 22px;
-    }
-
-    .section-title {
-      font-size: 1.22rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #fff;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-    }
-
-    .project-card {
+    /* بطاقة البروفايل العلوية (مستوحاة من كرت اللاعب) */
+    .profile-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
-      transition: border-color 0.25s, transform 0.25s;
+      padding: 16px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      position: relative;
     }
 
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
+    .avatar-wrapper {
+      position: relative;
+      flex-shrink: 0;
     }
 
-    .project-card h3 {
-      font-size: 1.05rem;
+    .avatar {
+      width: 105px;
+      height: 105px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: var(--card-alt);
+    }
+
+    .flag-badge {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: bold;
+      white-space: nowrap;
+      color: #fff;
+    }
+
+    .profile-info {
+      flex-grow: 1;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .role-tag {
+      background: var(--text-gold);
+      color: #000;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .handle {
+      font-size: 0.85rem;
       color: var(--accent);
+      font-weight: 600;
       margin-bottom: 6px;
     }
 
-    .project-card p {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
-    /* التاجات */
-    .tags-wrap {
+    .meta-details {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 10px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 12px;
+      flex-direction: column;
+      gap: 3px;
     }
 
-    .tag {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #bae6fd;
-      padding: 6px 13px;
+    .meta-item strong {
+      color: #e2e8f0;
+    }
+
+    /* أزرار التواصل السريع */
+    .quick-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-yt {
+      background: var(--yt-red);
+      color: #fff;
+    }
+
+    .btn-gh {
+      background: #111827;
+      border: 1px solid var(--border);
+      color: #f3f4f6;
+    }
+
+    .btn-link:hover {
+      opacity: 0.9;
+    }
+
+    /* قسم التبويبات والأزرار الفرعية */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-item {
+      flex: 1;
+      text-align: center;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 10px 8px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .tab-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* أقسام المحتوى */
+    .section-box {
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* بطاقات المشاريع والتطبيقات */
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .project-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .project-type {
+      font-size: 0.72rem;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* قسم الأدوات المصغرة */
+    .grid-tools {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .tool-chip {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #e2e8f0;
+    }
+
+    .tool-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
     /* صندوق الذكاء الاصطناعي */
-    .ai-box {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.08));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px;
-      padding: 18px;
-      color: #e2e8f0;
-      font-size: 0.95rem;
+    .ai-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(30, 38, 54, 0.5) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 14px;
     }
 
-    .badge-dev {
+    .ai-badge {
       display: inline-block;
       background: #f59e0b;
       color: #000;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 6px;
-      margin-right: 6px;
-      vertical-align: middle;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-top: 6px;
     }
 
-    .privacy-text {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.8;
+    /* سياسة الخصوصية */
+    .privacy-card {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    .privacy-card strong {
+      color: var(--accent);
     }
 
     footer {
       text-align: center;
+      font-size: 0.78rem;
       color: #64748b;
-      font-size: 0.85rem;
-      margin-top: 10px;
-      padding-bottom: 12px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
     }
   </style>
 </head>
 <body>
+
   <div class="container">
 
-    <!-- قسم التعريف الشخصي -->
-    <div class="hero-card">
-      <img src="file_0000000092108210b9293c587c58629d.png" alt="محمد صالح الدراجي" class="avatar" onerror="this.src='https://github.com/ALdrajy.png'" />
-      <h1>محمد صالح الدراجي</h1>
-      <div class="dev-tag">@ALdrajy — المطور الدراجي</div>
+    <!-- شريط العنوان العلوي -->
+    <div class="header-bar">
+      <div class="brand-title">ALdrajy Hub</div>
+      <div class="dev-badge">مطور برمجيات</div>
+    </div>
 
-      <div class="info-pills">
-        <span class="pill">📍 البلد: العراق</span>
-        <span class="pill">🎂 العمر: 19 سنة</span>
-        <span class="pill">💻 مطور تطبيقات وأنظمة وذكاء اصطناعي</span>
+    <!-- بطاقة البروفايل (الاسم، الصورة، البيانات الشخصية) -->
+    <div class="profile-card">
+      <div class="avatar-wrapper">
+        <img src="file_0000000092108210b9293c587c58629d.png" alt="محمد صالح الدراجي" class="avatar" onerror="this.src='https://github.com/ALdrajy.png'" />
+        <span class="flag-badge">🇮🇶 العراق</span>
       </div>
+      <div class="profile-info">
+        <div class="title-row">
+          <span class="role-tag">DEV</span>
+          <h1 class="name">محمد صالح الدراجي</h1>
+        </div>
+        <div class="handle">@ALdrajy | المطور الدراجي</div>
+        
+        <div class="meta-details">
+          <div class="meta-item">العمر: <strong>19 سنة</strong></div>
+          <div class="meta-item">التخصص: <strong>تطبيقات، أنظمة، لغات برمجة</strong></div>
+        </div>
 
-      <p class="bio">
-        مطور برمجيات مستقل شغوف ببناء التطبيقات الذكية، محاكاة أنظمة التشغيل، وتطوير لغات البرمجة العربية والألعاب التفاعلية، مع خبرة عملية في تدريب نماذج الذكاء الاصطناعي وصناعة الأدوات التقنية.
-      </p>
-
-      <div class="actions">
-        <a href="https://youtube.com/channel/UCvRO-2M1-4Pkau0xADqLuPw?si=85wyfMDI9a9OKGBw" class="yt-btn" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-          قناتي على يوتيوب
-        </a>
-
-        <a href="https://github.com/ALdrajy" class="gh-btn" target="_blank" rel="noopener">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          حساب GitHub
-        </a>
+        <div class="quick-links">
+          <a href="https://youtube.com/channel/UCvRO-2M1-4Pkau0xADqLuPw?si=85wyfMDI9a9OKGBw" class="btn-link btn-yt" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle;">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            قناة يوتيوب
+          </a>
+          <a href="https://github.com/ALdrajy" class="btn-link btn-gh" target="_blank" rel="noopener">
+            GitHub
+          </a>
+        </div>
       </div>
     </div>
 
-    <!-- قسم المشاريع الرئيسية -->
-    <div class="section">
-      <div class="section-title">🚀 أبرز أعمالي ومشاريعي</div>
-      <div class="grid">
-        <div class="project-card">
-          <h3>تطبيق FIO DRJ</h3>
-          <p>تطبيق تواصل اجتماعي متكامل مصمم بواجهة عصرية وتجربة استخدام سريعة وبسيطة.</p>
-        </div>
+    <!-- شريط التبويبات والمجالات -->
+    <div class="tabs-bar">
+      <div class="tab-item active">الأعمال والمشاريع</div>
+      <div class="tab-item">الذكاء الاصطناعي</div>
+      <div class="tab-item">الأدوات والنظام</div>
+    </div>
 
-        <div class="project-card">
-          <h3>نظام DRJ OS</h3>
-          <p>تجربة محاكاة متكاملة لنظام تشغيل الكمبيوتر على الهواتف الذكية بواجهة تفاعلية مميزة.</p>
-        </div>
-
-        <div class="project-card">
-          <h3>لغة البرمجة العربية DRJ</h3>
-          <p>من أوائل لغات البرمجة العربية المخصصة لبناء وتصميم واجهات تطبيقات الهواتف بمرونة وسهولة.</p>
-        </div>
-
-        <div class="project-card">
-          <h3>تطبيق برمجة الألعاب والتطبيقات</h3>
-          <p>بيئة تطوير سهلة الاستخدام تتيح للمستخدمين إنشاء التطبيقات والألعاب بدون تعقيد.</p>
-        </div>
+    <!-- أعمالي ومشاريعي الرئيسية -->
+    <div class="section-box">
+      <div class="section-title">
+        <span>🚀</span> أعمالي ومشاريعي الرئيسية
       </div>
 
-      <!-- المشاريع والتطبيقات الإضافية -->
-      <div style="margin-top: 20px;">
-        <p style="font-size: 0.93rem; color: #e2e8f0; font-weight: 600;">تطبيقات وأنظمة أخرى قمت بتطويرها:</p>
-        <div class="tags-wrap">
-          <span class="tag">📱 نظام هاتف متكامل</span>
-          <span class="tag">🧮 تطبيق آلة حاسبة</span>
-          <span class="tag">🖼️ تطبيق استوديو صور</span>
-          <span class="tag">🕹️ ألعاب مصغرة</span>
-          <span class="tag">🎮 ألعاب تفاعلية</span>
-          <span class="tag">🧊 تصميم أشكال 3D</span>
-          <span class="tag">🛠️ تطوير أدوات مساعدة</span>
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">تطبيق FIO DRJ</div>
+          <span class="project-type">تواصل اجتماعي</span>
         </div>
+        <p class="project-desc">تطبيق تواصل اجتماعي متكامل مصمم بواجهة عصرية وتجربة استخدام سريعة وبسيطة ومستقرة.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">نظام DRJ OS</div>
+          <span class="project-type">نظام تشغيل</span>
+        </div>
+        <p class="project-desc">تجربة محاكاة متكاملة لنظام تشغيل الكمبيوتر على الهواتف الذكية بواجهة تفاعلية مميزة.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">لغة البرمجة DRJ</div>
+          <span class="project-type">لغة برمجة عربية</span>
+        </div>
+        <p class="project-desc">من أوائل لغات البرمجة العربية المخصصة لتصميم وبناء واجهات تطبيقات الهواتف الذكية وتسهيل البرمجة.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">تطبيق برمجة الألعاب والتطبيقات</div>
+          <span class="project-type">بيئة تطوير</span>
+        </div>
+        <p class="project-desc">بيئة تطوير سهلة الاستخدام تتيح للمستخدمين والمطورين إنشاء تطبيقاتهم وألعابهم بدون تعقيد.</p>
+      </div>
+    </div>
+
+    <!-- التطبيقات المصغرة والمساعدات -->
+    <div class="section-box">
+      <div class="section-title">
+        <span>🛠️</span> تطبيقات وأنظمة فرعية
+      </div>
+      <div class="grid-tools">
+        <div class="tool-chip"><span class="tool-dot"></span> نظام هاتف متكامل</div>
+        <div class="tool-chip"><span class="tool-dot"></span> تطبيق آلة حاسبة</div>
+        <div class="tool-chip"><span class="tool-dot"></span> تطبيق استوديو صور</div>
+        <div class="tool-chip"><span class="tool-dot"></span> ألعاب مصغرة وتفاعلية</div>
+        <div class="tool-chip"><span class="tool-dot"></span> تصميم أشكال 3D</div>
+        <div class="tool-chip"><span class="tool-dot"></span> أدوات مساعدة متنوعة</div>
       </div>
     </div>
 
     <!-- قسم الذكاء الاصطناعي -->
-    <div class="section">
-      <div class="section-title">🧠 الذكاء الاصطناعي والتطوير المستقبلي</div>
-      <div class="ai-box">
-        لدي خبرة في <strong>تدريب نماذج الذكاء الاصطناعي</strong> وتخصيصها، وأعمل حالياً على تطوير مجموعة من <strong>أدوات الذكاء الاصطناعي</strong> الذكية لخدمة المطورين والمستخدمين <span class="badge-dev">قيد التطوير</span>.
+    <div class="section-box">
+      <div class="section-title">
+        <span>🧠</span> نماذج وأدوات الذكاء الاصطناعي
+      </div>
+      <div class="ai-card">
+        <p class="project-desc" style="color: #f1f5f9;">
+          قمت بتدريب نماذج ذكاء اصطناعي مخصصة، وأعمل حالياً على تطوير مجموعة من الأدوات التقنية المعتمدة على الذكاء الاصطناعي لتسهيل العمل البرمجي وتجربة المستخدم.
+        </p>
+        <span class="ai-badge">قيد التطوير والتحسين المستمر</span>
       </div>
     </div>
 
-    <!-- سياسة الخصوصية لمتاجر التطبيقات -->
-    <div class="section">
-      <div class="section-title">🔒 سياسة الخصوصية (Privacy Policy)</div>
-      <p class="privacy-text">
-        نحترم خصوصية جميع مستخدمي تطبيقاتنا وألعابنا. لا تقوم تطبيقات المطور (محمد صالح الدراجي / ALdrajy) بجمع أو بيع أي بيانات شخصية حساسة للمستخدمين. قد تعتمد بعض التطبيقات على خدمات الطرف الثالث الموثوقة (مثل خدمات المتاجر أو الإعلانات) وفق سياسات الخصوصية المعتمدة لديها لضمان تحسين الأداء وتجربة الاستخدام.
-      </p>
+    <!-- سياسة الخصوصية -->
+    <div class="section-box">
+      <div class="section-title">
+        <span>🔒</span> سياسة الخصوصية (Privacy Policy)
+      </div>
+      <div class="privacy-card">
+        نحترم خصوصية مستخدمينا تماماً. تطبيقات <strong>محمد صالح الدراجي (ALdrajy)</strong> لا تقوم بجمع أو مشاركة أي بيانات شخصية حساسة دون إذن صريح. الخدمات الخارجية (مثل المتاجر أو الإعلانات) تُدار وفق سياسات الخصوصية الخاصة بها.
+      </div>
     </div>
 
+    <!-- الفوتر -->
     <footer>
       © 2026 محمد صالح الدراجي (ALdrajy) — جميع الحقوق محفوظة.
     </footer>
 
   </div>
+
 </body>
 </html>
