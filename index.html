@@ -1,473 +1,243 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمد صالح الدراجي | ALdrajy</title>
-  <style>
-    :root {
-      --bg: #141a24;
-      --surface: #1e2636;
-      --card: #253146;
-      --card-alt: #1a2333;
-      --border: #33435c;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.15);
-      --accent-badge: #0284c7;
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --text-gold: #fbbf24;
-      --yt-red: #ef4444;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a120d">
+<title>محمد صالح الدراجي | دفتر مطوّر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pw:min(44vw,430px,56vh);--ph:calc(var(--pw)*1.32);--ink:#1d3557;--red:#b0302f;--gold:#f0cf7a;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;color:var(--ink);
+background:radial-gradient(ellipse at 50% 25%,rgba(255,200,120,.14),transparent 60%),repeating-linear-gradient(92deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px),#1d140e}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;padding:30px 0 40px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+/* ---------- الدفتر ---------- */
+.book{position:relative;width:calc(var(--pw)*2);height:var(--ph);perspective:2600px;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.book.closed{transform:translateX(calc(var(--pw)/2))}
+.book::before{content:"";position:absolute;inset:auto 3% -24px;height:36px;background:rgba(0,0,0,.6);filter:blur(22px);transition:inset .9s}
+.book.closed::before{inset:auto 52% -24px 2%}
+.slot{position:absolute;top:0}#L{left:0}#R{left:var(--pw)}
 
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 16px 12px;
-    }
+.pg{position:relative;width:var(--pw);height:var(--ph);overflow:hidden;font-size:15px;line-height:32px;
+background:linear-gradient(var(--sd,to left),rgba(70,45,10,.26),transparent 11%),repeating-linear-gradient(transparent 0 31px,#c3d3e6 31px 32px) 0 26px,#f7f0de;
+box-shadow:0 1px #e6dcc2,0 2px #d8ccae,0 3px #e6dcc2,0 4px #d3c7a8,0 14px 26px rgba(0,0,0,.35)}
+.L{--sd:to left;border-radius:6px 0 0 6px}.R{--sd:to right;border-radius:0 6px 6px 0}
+.pg:not(.cv)::before{content:"";position:absolute;top:0;bottom:0;right:40px;width:2px;background:rgba(200,70,60,.5);pointer-events:none}
+.L:not(.cv)::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:30px;background:linear-gradient(45deg,#c9bd9a 50%,transparent 50%);transition:.25s;cursor:pointer}
+.L:not(.cv):hover::after{width:50px;height:50px}
+.in{position:absolute;inset:0;padding:22px 30px 40px 70px;overflow-y:auto;scrollbar-width:none}
+.in::-webkit-scrollbar{display:none}
+.num{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:700 .95rem/1 'Aref Ruqaa',serif;color:#8a7a5a}
+h2{font:700 1.9rem/64px 'Aref Ruqaa',serif;color:#142b52;position:relative}
+h2::after{content:"";position:absolute;right:0;bottom:8px;width:56px;height:3px;border-radius:3px;background:var(--red);transform-origin:right;animation:ul .7s calc(var(--b) + .2s) both}
+.L{--b:.45s}.R{--b:.95s}
+@keyframes ul{from{transform:scaleX(0)}}
 
-    .container {
-      max-width: 580px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
+/* الغلاف */
+.cv{display:grid;place-content:center;cursor:pointer;border-radius:16px 5px 5px 16px;color:var(--gold);
+background:radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.14),transparent 55%),var(--grain),linear-gradient(135deg,#6e1f27,#3f1118);
+box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 14px 26px rgba(0,0,0,.45);transform-origin:100% 50%;transition:transform .4s}
+.closed .cv:hover{transform:perspective(1400px) rotateY(9deg)}
+.cv::before{content:"";position:absolute;inset:18px;border:2px dashed rgba(240,207,122,.5);border-radius:10px}
+.cv::after{content:"";position:absolute;top:0;bottom:0;right:0;width:26px;background:linear-gradient(to left,rgba(0,0,0,.55),transparent)}
+.band{position:absolute;left:30px;top:0;bottom:0;width:12px;background:linear-gradient(90deg,#14100e,#2a2420,#14100e);box-shadow:0 0 6px rgba(0,0,0,.6)}
+.plate{position:relative;overflow:hidden;text-align:center;padding:22px 28px;border:2px solid var(--gold);outline:1px solid rgba(240,207,122,.45);outline-offset:4px;background:rgba(0,0,0,.25);border-radius:4px;line-height:1.5}
+.plate small,.plate em{display:block;font-size:.9rem;font-style:normal;opacity:.85}
+.plate b{display:block;font:700 clamp(1.6rem,3.2vw,2.3rem)/1.6 'Aref Ruqaa',serif;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.plate::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.35) 50%,transparent 58%);transform:translateX(-130%);animation:foil 5s ease-in-out infinite}
+@keyframes foil{55%,100%{transform:translateX(130%)}}
+.hint{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:.9rem;animation:bl 2.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.25}}
 
-    /* الهيدر العلوي */
-    .header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
+/* صورتي: أقصى اليسار فوق */
+.pol{position:absolute;top:22px;left:20px;width:min(54%,236px);padding:10px 10px 0;background:#fff;rotate:-3deg;box-shadow:0 8px 18px rgba(0,0,0,.3);margin:0}
+.pol figcaption{font:700 1.05rem/44px 'Aref Ruqaa',serif;text-align:center;color:#142b52}
+.pol .ph{aspect-ratio:4/5}
+.tape{position:absolute;top:-10px;width:56px;height:18px;background:rgba(255,226,120,.78);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.t1{left:-14px;rotate:-38deg}.t2{right:-14px;rotate:38deg}
+.stamp{position:absolute;top:52px;right:74px;width:96px;height:96px;border:3px double rgba(176,48,47,.7);border-radius:50%;display:grid;place-content:center;text-align:center;color:rgba(176,48,47,.78);rotate:-14deg;font:700 .85rem/1.3 'Aref Ruqaa',serif;animation:stp .5s calc(var(--b) + .5s) both cubic-bezier(.3,1.6,.5,1)}
+.stamp b{font-size:1.9rem;line-height:1.1}
+@keyframes stp{from{opacity:0;scale:1.8}}
+.note{position:absolute;left:34px;right:80px;bottom:64px;padding:14px 16px;background:#ffe98a;box-shadow:0 6px 12px rgba(0,0,0,.25);rotate:-1.5deg;font:700 1.05rem/1.9 'Aref Ruqaa',serif;color:#4a3b10}
 
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.5px;
-    }
+/* الصور */
+.ph{position:relative;display:block;background:#e8dfc6}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.noimg{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe6cc 0 8px,#e6dbbc 8px 16px)}
+.noimg::after{content:attr(data-i);font:700 2.6rem 'Aref Ruqaa',serif;color:#a89868}
 
-    .dev-badge {
-      background: var(--accent-badge);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
+/* صفحة التعريف */
+.own{color:#6a7a96;font-size:.9rem}
+.nm{font:700 clamp(2rem,4.4vw,2.7rem)/1.5 'Aref Ruqaa',serif;color:#142b52;margin:4px 0 0}
+.nm span{display:inline-block;animation:wr 1.5s calc(var(--b) + .1s) both cubic-bezier(.4,0,.2,1)}
+@keyframes wr{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.nm i{display:block;height:4px;width:72%;background:var(--red);border-radius:4px;rotate:-.6deg;transform-origin:right;animation:ul .8s calc(var(--b) + 1.3s) both}
+.pills{margin:18px 0 8px}
+.pills span{display:inline-flex;align-items:center;gap:7px;margin:0 0 8px 8px;padding:0 12px;line-height:28px;border:1.5px dashed var(--ink);border-radius:6px;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.45)}
+.pills svg{height:15px;fill:var(--red)}
+.pills .flag{width:22px;box-shadow:0 0 0 1px rgba(0,0,0,.25);animation:wave 3s ease-in-out infinite;fill:none}
+@keyframes wave{50%{transform:skewY(-6deg) scaleX(.95)}}
+.bio{margin-top:4px}
+.yt{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:0 20px;line-height:42px;border-radius:8px;background:#d92d20;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #8f1b12;rotate:-1.5deg;transition:.2s}
+.yt svg{width:22px;height:22px;fill:#fff}
+.yt:hover{rotate:0deg;translate:0 -2px}
 
-    /* بطاقة البروفايل العلوية (مستوحاة من كرت اللاعب) */
-    .profile-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      margin-bottom: 18px;
-      position: relative;
-    }
+/* المشاريع */
+.ent{display:grid;grid-template-columns:1fr 128px;gap:16px;margin:6px 0 20px;align-items:start}
+.ent h3{font:700 1.35rem/32px 'Aref Ruqaa',serif;color:#142b52}
+.ent p{font-size:.88rem;line-height:26px}
+.tag{display:inline-block;font-size:.75rem;line-height:20px;padding:0 9px;border:1.5px solid var(--red);color:var(--red);border-radius:4px;rotate:-2deg}
+.lk{font-size:.85rem;font-weight:700;color:var(--red)}
+.ent .ph{width:128px;height:128px;padding:6px;background:#fff;rotate:2deg;box-shadow:0 4px 10px rgba(0,0,0,.28);animation:drop .6s calc(var(--b) + .15s) both}
+.ent .ph.noimg{background:#fff}
+.ent .ph::before{content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;margin-left:-23px;background:rgba(255,226,120,.78);rotate:-4deg}
+@keyframes drop{from{opacity:0;translate:0 -24px;scale:1.15}}
 
-    .avatar-wrapper {
-      position: relative;
-      flex-shrink: 0;
-    }
+/* قوائم */
+.ck{list-style:none}
+.ck li{display:flex;align-items:center;gap:10px;font-weight:600}
+.ck svg{width:20px;height:20px;fill:none;stroke:#2a7a4b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ck path{stroke-dasharray:24;stroke-dashoffset:24;animation:dr .45s calc(var(--b) + .25s + var(--i)*.16s) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.job{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-weight:600}
+.st{flex:none;line-height:24px;padding:0 10px;border:2px solid var(--red);color:var(--red);border-radius:5px;rotate:-5deg;font:700 .9rem/24px 'Aref Ruqaa',serif}
+.sig{font:700 1.2rem/40px 'Aref Ruqaa',serif;margin-top:16px;color:#142b52}
 
-    .avatar {
-      width: 105px;
-      height: 105px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-      background: var(--card-alt);
-    }
+/* التنقل */
+nav{display:flex;align-items:center;gap:18px}
+nav button{display:inline-flex;align-items:center;gap:8px;font:700 .95rem 'Cairo',sans-serif;padding:8px 20px;border-radius:8px;border:1.5px solid rgba(240,207,122,.6);background:#f7f0de;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #b9ab85;transition:.2s}
+nav button:hover:not(:disabled){translate:0 -2px}
+nav button:disabled{opacity:.35;cursor:default}
+nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#ind{min-width:90px;text-align:center;color:#d9c9a0;font-size:.9rem}
 
-    .flag-badge {
-      position: absolute;
-      bottom: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 20px;
-      font-size: 0.72rem;
-      font-weight: bold;
-      white-space: nowrap;
-      color: #fff;
-    }
+/* الورقة المقلوبة */
+.leaf{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;z-index:5}
+.leaf .f,.leaf .b{position:absolute;inset:0;backface-visibility:hidden}
+.leaf .b{transform:rotateY(180deg)}
+.leaf.n{left:0;transform-origin:100% 50%;animation:tn .9s cubic-bezier(.5,0,.3,1) forwards}
+.leaf.p{left:var(--pw);transform-origin:0 50%;animation:tp .9s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes tn{to{transform:rotateY(180deg)}}@keyframes tp{to{transform:rotateY(-180deg)}}
 
-    .profile-info {
-      flex-grow: 1;
-    }
-
-    .title-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .role-tag {
-      background: var(--text-gold);
-      color: #000;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .name {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .handle {
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .meta-details {
-      font-size: 0.85rem;
-      color: var(--text-sub);
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .meta-item strong {
-      color: #e2e8f0;
-    }
-
-    /* أزرار التواصل السريع */
-    .quick-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: opacity 0.2s;
-    }
-
-    .btn-yt {
-      background: var(--yt-red);
-      color: #fff;
-    }
-
-    .btn-gh {
-      background: #111827;
-      border: 1px solid var(--border);
-      color: #f3f4f6;
-    }
-
-    .btn-link:hover {
-      opacity: 0.9;
-    }
-
-    /* قسم التبويبات والأزرار الفرعية */
-    .tabs-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tab-item {
-      flex: 1;
-      text-align: center;
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      color: var(--text-sub);
-      padding: 10px 8px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .tab-item.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* أقسام المحتوى */
-    .section-box {
-      margin-bottom: 18px;
-    }
-
-    .section-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* بطاقات المشاريع والتطبيقات */
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .project-name {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .project-type {
-      font-size: 0.72rem;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .project-desc {
-      font-size: 0.85rem;
-      color: var(--text-sub);
-      line-height: 1.5;
-    }
-
-    /* قسم الأدوات المصغرة */
-    .grid-tools {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .tool-chip {
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 0.8rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #e2e8f0;
-    }
-
-    .tool-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    /* صندوق الذكاء الاصطناعي */
-    .ai-card {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(30, 38, 54, 0.5) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .ai-badge {
-      display: inline-block;
-      background: #f59e0b;
-      color: #000;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 4px;
-      margin-top: 6px;
-    }
-
-    /* سياسة الخصوصية */
-    .privacy-card {
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      line-height: 1.6;
-    }
-
-    .privacy-card strong {
-      color: var(--accent);
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.78rem;
-      color: #64748b;
-      margin-top: 14px;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
-  </style>
+@media(max-width:820px){
+ :root{--pw:calc(100vw - 28px);--ph:min(calc(var(--pw)*1.55),76vh)}
+ .book{width:var(--pw)}.book.closed{transform:none}#R{display:none}
+ .in{padding:18px 18px 38px 60px}.pg:not(.cv)::before{right:34px}
+ .pol{width:50%}.stamp{width:80px;height:80px;right:64px;top:40px}.stamp b{font-size:1.5rem}
+ main{gap:30px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
+<main>
+ <div class="book closed" id="book"><div class="slot" id="L"></div><div class="slot" id="R"></div></div>
+ <nav>
+  <button id="pv" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>السابق</button>
+  <span id="ind"></span>
+  <button id="nx" aria-label="الصفحة التالية">التالي<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ </nav>
+</main>
 
-  <div class="container">
+<script>
+/* ===================== الإعدادات: عدّل من هنا ===================== */
+const C={
+  photo:"file_0000000092108210b9293c587c58629d.png",   // صورتك الشخصية
+  youtube:"https://youtube.com/channel/UCvRO-2M1-4Pkau0xADqLuPw?si=85wyfMDI9a9OKGBw",
+  // img = اسم صورة التطبيق (ارفعها بنفس المجلد). link اختياري
+  apps:[
+    {name:"FIO DRJ",        tag:"تواصل اجتماعي", desc:"تطبيق تواصل اجتماعي.",                                 img:"IMG_٢٠٢٦٠٩٠٦_٠٢٥١٥٨_138.png", link:""},
+    {name:"DRJ OS",         tag:"نظام تشغيل",    desc:"نظام للكمبيوتر يعمل على الموبايل.",                     img:"file_00000000b8708210bf4d8ad42087917f.png", link:""},
+    {name:"لغة DRJ",        tag:"لغة برمجة",     desc:"من أوائل لغات البرمجة العربية.",                        img:"file_000000008b4c8210969a410185871e22.png", link:""},
+    {name:"Down Win",        tag:"أدوات مطوّرين", desc:"تطبيق لبرمجة الألعاب والتطبيقات عن طريق الموبايل.",      img:"1797183310754.jpg", link:""}
+  ],
+  made:["نظام هاتف","تطبيق آلة حاسبة","تطبيق استوديو","ألعاب مصغّرة","ألعاب تفاعلية","تصميم أشكال 3D","تطوير أدوات مساعدة"]
+};
+/* ================================================================== */
 
-    <!-- شريط العنوان العلوي -->
-    <div class="header-bar">
-      <div class="brand-title">ALdrajy Hub</div>
-      <div class="dev-badge">مطور برمجيات</div>
-    </div>
+const $=s=>document.querySelector(s),ar=n=>(+n).toLocaleString('ar-EG');
+const YT=`<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>`;
+const ytBtn=`<a class="yt" href="${C.youtube}" target="_blank" rel="noopener">${YT}قناتي على يوتيوب</a>`;
+const ph=(src,alt,i)=>`<div class="ph" data-i="${i}"><img src="${src}" alt="${alt}"></div>`;
+const ent=a=>`<div class="ent"><div><span class="tag">${a.tag}</span><h3>${a.name}</h3><p>${a.desc}</p>${a.link?`<a class="lk" href="${a.link}" target="_blank" rel="noopener">فتح المشروع</a>`:''}</div>${ph(a.img,a.name,a.name[0])}</div>`;
+const pgx=(i,b)=>`<div class="pg"><div class="in">${b}</div><span class="num">${ar(i)}</span></div>`;
+const tick=`<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>`;
 
-    <!-- بطاقة البروفايل (الاسم، الصورة، البيانات الشخصية) -->
-    <div class="profile-card">
-      <div class="avatar-wrapper">
-        <img src="file_0000000092108210b9293c587c58629d.png" alt="محمد صالح الدراجي" class="avatar" onerror="this.src='https://github.com/ALdrajy.png'" />
-        <span class="flag-badge">🇮🇶 العراق</span>
-      </div>
-      <div class="profile-info">
-        <div class="title-row">
-          <span class="role-tag">DEV</span>
-          <h1 class="name">محمد صالح الدراجي</h1>
-        </div>
-        <div class="handle">@ALdrajy | المطور الدراجي</div>
-        
-        <div class="meta-details">
-          <div class="meta-item">العمر: <strong>19 سنة</strong></div>
-          <div class="meta-item">التخصص: <strong>تطبيقات، أنظمة، لغات برمجة</strong></div>
-        </div>
+// الصفحات بالترتيب: 0 غلاف | 1 يسار | 2 يمين | 3 | 4 | 5 | 6
+const P=[
+`<div class="pg cv"><div class="plate"><small>دفتر مطوّر</small><b>محمد صالح الدراجي</b><em>ملف تعريفي</em></div><span class="hint">اضغط لفتح الدفتر</span><i class="band"></i></div>`,
 
-        <div class="quick-links">
-          <a href="https://youtube.com/channel/UCvRO-2M1-4Pkau0xADqLuPw?si=85wyfMDI9a9OKGBw" class="btn-link btn-yt" target="_blank" rel="noopener">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle;">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-            قناة يوتيوب
-          </a>
-          <a href="https://github.com/ALdrajy" class="btn-link btn-gh" target="_blank" rel="noopener">
-            GitHub
-          </a>
-        </div>
-      </div>
-    </div>
+pgx(1,`<figure class="pol">${ph(C.photo,'صورة محمد صالح الدراجي','م')}<figcaption>محمد · مطوّر من العراق</figcaption><i class="tape t1"></i><i class="tape t2"></i></figure>
+ <div class="stamp"><b>DRJ</b><span>العراق</span></div>
+ <div class="note">أنا مطوّر مستقل ولا أعمل لدى شركة، والعلامة التجارية الخاصة بي هي (<bdi dir="ltr">DRJ</bdi>).</div>`),
 
-    <!-- شريط التبويبات والمجالات -->
-    <div class="tabs-bar">
-      <div class="tab-item active">الأعمال والمشاريع</div>
-      <div class="tab-item">الذكاء الاصطناعي</div>
-      <div class="tab-item">الأدوات والنظام</div>
-    </div>
+pgx(2,`<p class="own">هذا الدفتر يخص</p>
+ <h1 class="nm"><span>محمد صالح الدراجي</span><i></i></h1>
+ <div class="pills">
+  <span><svg viewBox="0 0 24 24"><path d="M8.7 16.3 4.4 12l4.3-4.3L7.3 6.3 1.6 12l5.7 5.7zm6.6 0 4.3-4.3-4.3-4.3 1.4-1.4 5.7 5.7-5.7 5.7z"/></svg>مطوّر</span>
+  <span><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#ce1126"/><rect y="6.7" width="30" height="6.7" fill="#fff"/><rect y="13.4" width="30" height="6.6" fill="#000"/><text x="15" y="11.7" font-size="5" text-anchor="middle" fill="#007a3d" font-family="Aref Ruqaa,serif" font-weight="700">الله أكبر</text></svg>العراق</span>
+  <span><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm12 8v10H5V10z"/></svg>مواليد 2007</span>
+ </div>
+ <p class="bio">مطوّر من العراق عمري 19 سنة، وأنا طالب سادس إعدادي، ومن هواياتي تطوير التطبيقات وتعلّم كيف تعمل وتُدار الأنظمة وفهمها، وشكراً لكم على حسن القراءة.</p>${ytBtn}`),
 
-    <!-- أعمالي ومشاريعي الرئيسية -->
-    <div class="section-box">
-      <div class="section-title">
-        <span>🚀</span> أعمالي ومشاريعي الرئيسية
-      </div>
+pgx(3,`<h2>مشاريعي</h2>${ent(C.apps[0])}${ent(C.apps[1])}`),
+pgx(4,`<h2>تتمة المشاريع</h2>${ent(C.apps[2])}${ent(C.apps[3])}`),
 
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-name">تطبيق FIO DRJ</div>
-          <span class="project-type">تواصل اجتماعي</span>
-        </div>
-        <p class="project-desc">تطبيق تواصل اجتماعي متكامل مصمم بواجهة عصرية وتجربة استخدام سريعة وبسيطة ومستقرة.</p>
-      </div>
+pgx(5,`<h2>صنعت أيضاً</h2><ul class="ck">${C.made.map((t,i)=>`<li style="--i:${i}">${tick}${t}</li>`).join('')}</ul>`),
 
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-name">نظام DRJ OS</div>
-          <span class="project-type">نظام تشغيل</span>
-        </div>
-        <p class="project-desc">تجربة محاكاة متكاملة لنظام تشغيل الكمبيوتر على الهواتف الذكية بواجهة تفاعلية مميزة.</p>
-      </div>
+pgx(6,`<h2>الذكاء الاصطناعي</h2>
+ <div class="job"><span>تدريب نماذج ذكاء اصطناعي</span><span class="st">قيد العمل</span></div>
+ <div class="job"><span>تطوير أدوات ذكاء اصطناعي</span><span class="st">قيد التطوير</span></div>
+ <p>ستُضاف التفاصيل عند اكتمالها.</p>${ytBtn}<p class="sig">محمد صالح الدراجي · العراق</p>`)
+];
 
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-name">لغة البرمجة DRJ</div>
-          <span class="project-type">لغة برمجة عربية</span>
-        </div>
-        <p class="project-desc">من أوائل لغات البرمجة العربية المخصصة لتصميم وبناء واجهات تطبيقات الهواتف الذكية وتسهيل البرمجة.</p>
-      </div>
+/* ---------------- محرّك الدفتر ---------------- */
+const book=$('#book'),L=$('#L'),R=$('#R'),mob=()=>matchMedia('(max-width:820px)').matches;
+let k=0,busy=false;
+const mk=(i,s)=>P[i]?P[i].replace('class="pg','class="pg '+s):'';
+const rI=(i,m)=>(!m&&i>0)?i+1:-1;                     // رقم الصفحة اليمنى في الفتحة
+const nx=m=>m?k+1:(k?k+2:1), pv=m=>m?k-1:(k>1?k-2:0);
 
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-name">تطبيق برمجة الألعاب والتطبيقات</div>
-          <span class="project-type">بيئة تطوير</span>
-        </div>
-        <p class="project-desc">بيئة تطوير سهلة الاستخدام تتيح للمستخدمين والمطورين إنشاء تطبيقاتهم وألعابهم بدون تعقيد.</p>
-      </div>
-    </div>
+function ui(){const m=mob();$('#pv').disabled=k<=0;$('#nx').disabled=nx(m)>=P.length;
+ $('#ind').textContent=!k?'الغلاف':(m?ar(k):ar(k)+' – '+ar(k+1))+' / '+ar(P.length-1)}
+function view(){const m=mob();if(!m&&k>0&&k%2==0)k--;
+ L.innerHTML=mk(k,'L');R.innerHTML=rI(k,m)>0?mk(k+1,'R'):'';
+ book.classList.toggle('closed',!m&&k==0);ui()}
 
-    <!-- التطبيقات المصغرة والمساعدات -->
-    <div class="section-box">
-      <div class="section-title">
-        <span>🛠️</span> تطبيقات وأنظمة فرعية
-      </div>
-      <div class="grid-tools">
-        <div class="tool-chip"><span class="tool-dot"></span> نظام هاتف متكامل</div>
-        <div class="tool-chip"><span class="tool-dot"></span> تطبيق آلة حاسبة</div>
-        <div class="tool-chip"><span class="tool-dot"></span> تطبيق استوديو صور</div>
-        <div class="tool-chip"><span class="tool-dot"></span> ألعاب مصغرة وتفاعلية</div>
-        <div class="tool-chip"><span class="tool-dot"></span> تصميم أشكال 3D</div>
-        <div class="tool-chip"><span class="tool-dot"></span> أدوات مساعدة متنوعة</div>
-      </div>
-    </div>
+function swish(){try{const c=swish.c||(swish.c=new AudioContext()),s=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*.4,c.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);s.buffer=b;
+ const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;const g=c.createGain();g.gain.value=.1;s.connect(f).connect(g).connect(c.destination);s.start()}catch(e){}}
 
-    <!-- قسم الذكاء الاصطناعي -->
-    <div class="section-box">
-      <div class="section-title">
-        <span>🧠</span> نماذج وأدوات الذكاء الاصطناعي
-      </div>
-      <div class="ai-card">
-        <p class="project-desc" style="color: #f1f5f9;">
-          قمت بتدريب نماذج ذكاء اصطناعي مخصصة، وأعمل حالياً على تطوير مجموعة من الأدوات التقنية المعتمدة على الذكاء الاصطناعي لتسهيل العمل البرمجي وتجربة المستخدم.
-        </p>
-        <span class="ai-badge">قيد التطوير والتحسين المستمر</span>
-      </div>
-    </div>
+function go(d){
+ if(busy)return;const m=mob(),n=d>0?nx(m):pv(m);
+ if(d>0?n>=P.length:k<=0)return;
+ busy=true;swish();
+ const l=document.createElement('div');l.className='leaf '+(d>0?'n':'p');let f,b;
+ if(d>0){f=mk(k,'L');b=rI(n,m)>0?mk(n+1,'R'):'';L.innerHTML=mk(n,'L');if(k==0)book.classList.remove('closed')}
+ else{f=rI(k,m)>0?mk(k+1,'R'):'';b=mk(n,'L');R.innerHTML=rI(n,m)>0?mk(n+1,'R'):'';if(n==0&&!m)book.classList.add('closed')}
+ l.innerHTML=`<div class="f">${f}</div><div class="b">${b}</div>`;book.appendChild(l);
+ let done=0;
+ const end=()=>{if(done++)return;const nd=l.querySelector('.b .pg');
+  if(d>0){if(!m)R.replaceChildren(...(nd?[nd]:[]))}else L.replaceChildren(nd);
+  l.remove();k=n;ui();busy=false};
+ l.addEventListener('animationend',end);setTimeout(end,1400);
+}
 
-    <!-- سياسة الخصوصية -->
-    <div class="section-box">
-      <div class="section-title">
-        <span>🔒</span> سياسة الخصوصية (Privacy Policy)
-      </div>
-      <div class="privacy-card">
-        نحترم خصوصية مستخدمينا تماماً. تطبيقات <strong>محمد صالح الدراجي (ALdrajy)</strong> لا تقوم بجمع أو مشاركة أي بيانات شخصية حساسة دون إذن صريح. الخدمات الخارجية (مثل المتاجر أو الإعلانات) تُدار وفق سياسات الخصوصية الخاصة بها.
-      </div>
-    </div>
-
-    <!-- الفوتر -->
-    <footer>
-      © 2026 محمد صالح الدراجي (ALdrajy) — جميع الحقوق محفوظة.
-    </footer>
-
-  </div>
-
+$('#nx').onclick=()=>go(1);$('#pv').onclick=()=>go(-1);
+L.addEventListener('click',e=>{if(e.target.closest('a')||(mob()&&k))return;go(1)});
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||(e.key=='Enter'&&!k))go(1);if(e.key=='ArrowRight')go(-1)});
+let sx,sy;book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx>0?1:-1)});
+matchMedia('(max-width:820px)').addEventListener('change',view);
+// صورة غير موجودة: يظهر حرف بدلها
+addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'){i.parentNode.classList.add('noimg');i.remove()}},true);
+view();
+</script>
 </body>
 </html>
